@@ -1,0 +1,24 @@
+% function decodedText = decoder_qr('C:\Users\admin\Desktop\Output_idk.fig');
+% decode_qr  Decodes a QR code image using ZXing library
+% Usage: decodedText = decode_qr('C:\Users\admin\Desktop');
+
+    % Import required ZXing classes
+    import com.google.zxing.*
+    import com.google.zxing.common.*
+    import com.google.zxing.client.j2se.*
+    import javax.imag
+
+    % Read image into a BufferedImage using Java
+    file = java.io.File('C:\Users\admin\Desktop\Output_idk.fig');
+    bufferedImage = ImageIO.read(file);
+
+    % Convert BufferedImage to BinaryBitmap for ZXing
+    source = BufferedImageLuminanceSource(bufferedImage);
+    bitmap = BinaryBitmap(HybridBinarizer(source));
+
+    % Decode
+    reader = MultiFormatReader();
+    result = reader.decode(bitmap);
+
+    % Extract decoded text
+    decodedText = char(result.getText());
